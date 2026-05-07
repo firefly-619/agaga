@@ -1,0 +1,17 @@
+{
+  "name": "ayaya-stitch-ui-mcp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local MCP bridge for handshaking with Google Stitch and turning Stitch UI screens into Ayaya UI patch handoffs.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@google/stitch-sdk": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

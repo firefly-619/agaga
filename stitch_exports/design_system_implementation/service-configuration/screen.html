@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Configuration | Workshop Control</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#f4ac60",
+                      "secondary": "#acc7ff",
+                      "background": "#18120d",
+                      "on-secondary-fixed": "#001a40",
+                      "on-primary-container": "#6e4000",
+                      "status-success": "#7bcea6",
+                      "surface-container-low": "#201a15",
+                      "on-secondary": "#002f67",
+                      "inverse-surface": "#ede0d7",
+                      "secondary-container": "#00499a",
+                      "tertiary-fixed": "#c4e7ff",
+                      "on-primary-fixed-variant": "#693c00",
+                      "tertiary-fixed-dim": "#85cffa",
+                      "surface": "#18120d",
+                      "on-secondary-fixed-variant": "#004491",
+                      "surface-container-lowest": "#120d08",
+                      "on-secondary-container": "#9abcff",
+                      "on-primary": "#492900",
+                      "primary": "#ffcd9e",
+                      "tertiary": "#a8deff",
+                      "border-subtle": "rgba(127, 144, 170, 0.2)",
+                      "text-tertiary": "#7f90aa",
+                      "on-tertiary": "#003549",
+                      "tertiary-container": "#79c4ee",
+                      "on-tertiary-fixed": "#001e2c",
+                      "surface-variant": "#3b332d",
+                      "glass-surface": "rgba(7, 17, 29, 0.6)",
+                      "on-error-container": "#ffdad6",
+                      "inverse-primary": "#885209",
+                      "secondary-fixed": "#d7e2ff",
+                      "error": "#ffb4ab",
+                      "surface-container-highest": "#3b332d",
+                      "panel-bg": "#07111d",
+                      "surface-container": "#251e19",
+                      "primary-fixed-dim": "#ffb86e",
+                      "on-surface-variant": "#d6c3b3",
+                      "on-background": "#ede0d7",
+                      "status-error": "#ff8a93",
+                      "text-primary": "#f4efe6",
+                      "outline": "#9f8e7f",
+                      "inverse-on-surface": "#362f29",
+                      "on-tertiary-container": "#00516f",
+                      "page-bg": "#040b14",
+                      "accent-amber": "#f4ac60",
+                      "surface-container-high": "#2f2923",
+                      "primary-fixed": "#ffdcbd",
+                      "accent-blue": "#79a8ff",
+                      "text-secondary": "#b5c2d8",
+                      "surface-bright": "#3f3832",
+                      "on-surface": "#ede0d7",
+                      "outline-variant": "#524438",
+                      "surface-dim": "#18120d",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "secondary-fixed-dim": "#acc7ff",
+                      "error-container": "#93000a",
+                      "on-primary-fixed": "#2c1600",
+                      "surface-tint": "#ffb86e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "topbar-height": "56px",
+                      "panel-padding": "16px",
+                      "row-height-sm": "32px",
+                      "inspector-width": "320px",
+                      "gutter": "12px",
+                      "row-height-md": "44px",
+                      "rail-width": "240px"
+              },
+              "fontFamily": {
+                      "body-dense": ["Inter"],
+                      "panel-header": ["Space Grotesk"],
+                      "code-mono": ["monospace"],
+                      "label-caps": ["Inter"],
+                      "route-title": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "body-dense": ["0.8125rem", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "panel-header": ["0.875rem", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "code-mono": ["0.75rem", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["0.6875rem", {"lineHeight": "1", "letterSpacing": "0.03em", "fontWeight": "600"}],
+                      "route-title": ["1.5rem", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #3b332d; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f4ac60; }
+    </style>
+</head>
+<body class="bg-page-bg text-on-background font-body-dense overflow-hidden h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="bg-slate-900 text-amber-500 font-space-grotesk text-[11px] font-medium docked fixed left-0 top-0 h-full w-16 md:w-20 border-r border-slate-800/50 flex flex-col items-center py-4 space-y-8 h-full z-50">
+<div class="text-amber-500 font-black text-xl mb-4">M</div>
+<nav class="flex flex-col gap-6 items-center w-full">
+<div class="flex flex-col items-center group cursor-pointer transition-all duration-150 ease-in-out text-slate-500 hover:text-slate-200 w-full py-2">
+<span class="material-symbols-outlined mb-1">account_tree</span>
+<span>Blueprint</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer transition-all duration-150 ease-in-out text-amber-500 border-l-2 border-amber-500 bg-amber-500/5 w-full py-2">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">lan</span>
+<span>Services</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer transition-all duration-150 ease-in-out text-slate-500 hover:text-slate-200 w-full py-2">
+<span class="material-symbols-outlined mb-1">sdk</span>
+<span>Nodes</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer transition-all duration-150 ease-in-out text-slate-500 hover:text-slate-200 w-full py-2">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span>Logs</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer transition-all duration-150 ease-in-out text-slate-500 hover:text-slate-200 w-full py-2">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span>Settings</span>
+</div>
+</nav>
+<div class="mt-auto flex flex-col gap-4 items-center">
+<span class="material-symbols-outlined text-slate-500 hover:text-amber-300 cursor-pointer">help_outline</span>
+<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center overflow-hidden">
+<img alt="Operator" class="w-full h-full object-cover" data-alt="Cyberpunk style system operator portrait in dark navy tones with amber neon highlights on glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZyzRRcrsMMi8P46DlHwDBeRVGeF-rK18ODPlbMZug5hJyZnHSFhMys_FtPccjPP6QLZU_KYdaq2GMvuIip60OSkxQOXq2vsHMH1YRm0nkHMrVn-HW8U6FY1slpvWr9KBfzJhns67JiBR2N5b-unoF89FTcJUeP5svG-oHOa7KYcjRGYkvklUmfbVAbw5xB_ilSbFZkE1a9m2gSvejMRrrAcCyR8pu6Tp9A6bRurMKodb9vEUJm1BB1juj5BXW4G3EVTKn0lOCOSQ"/>
+</div>
+</div>
+</aside>
+<div class="flex-1 ml-16 md:ml-20 flex flex-col overflow-hidden">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-slate-950/80 backdrop-blur-md text-amber-500 font-space-grotesk text-xs uppercase tracking-widest docked full-width top-0 h-10 border-b border-slate-800/50 flex justify-between items-center px-6 w-full z-50">
+<div class="flex items-center gap-4">
+<span class="text-amber-500 font-bold tracking-tighter text-sm">Workshop Control</span>
+<span class="h-3 w-px bg-slate-800"></span>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success shadow-[0_0_8px_rgba(123,206,166,0.5)]"></span>
+<span class="text-status-success font-semibold">Service Online</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-amber-300 transition-colors">settings_remote</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-amber-300 transition-colors">sensors</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-amber-300 transition-colors">terminal</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-auto p-gutter bg-page-bg">
+<div class="max-w-6xl mx-auto grid grid-cols-12 gap-gutter h-full">
+<!-- Left Panel: Connection Settings -->
+<section class="col-span-12 lg:col-span-7 flex flex-col gap-gutter">
+<div class="bg-panel-bg border border-border-subtle p-6 rounded shadow-sm">
+<header class="mb-8">
+<h1 class="font-route-title text-route-title text-text-primary">Service Configuration</h1>
+<p class="text-text-tertiary font-body-dense">Initialize peer-to-peer node injection and service handshake.</p>
+</header>
+<div class="space-y-6">
+<!-- Service URL Input -->
+<div class="group">
+<label class="block font-label-caps text-label-caps text-accent-blue mb-2 uppercase">Service Endpoint URL</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500">
+<span class="material-symbols-outlined">link</span>
+</span>
+<input class="w-full bg-slate-950 border border-border-subtle rounded px-10 py-3 text-primary-fixed focus:border-accent-amber focus:ring-1 focus:ring-accent-amber/30 transition-all font-code-mono" placeholder="http://address:port" type="text" value="http://workshop-node-01.local:8000"/>
+</div>
+</div>
+<!-- Buttons & Discovery -->
+<div class="flex flex-col sm:flex-row gap-4 items-center pt-2">
+<button class="w-full sm:w-auto px-8 py-3 bg-accent-amber text-on-primary font-bold rounded flex items-center justify-center gap-2 hover:brightness-110 active:opacity-70 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">power_settings_new</span>
+<span>COMPILE &amp; INJECT</span>
+</button>
+<button class="w-full sm:w-auto px-6 py-3 border border-border-subtle bg-slate-800/30 text-text-primary rounded flex items-center justify-center gap-2 hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">radar</span>
+<span>Scan Local Grid</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="space-y-2 pt-4 border-t border-border-subtle/50">
+<div class="flex justify-between font-label-caps text-[10px] text-text-tertiary uppercase">
+<span>Scanning subnet: 192.168.1.0/24</span>
+<span class="text-accent-blue">74% Complete</span>
+</div>
+<div class="w-full h-1 bg-slate-900 rounded-full overflow-hidden">
+<div class="h-full bg-accent-blue w-3/4 shadow-[0_0_8px_rgba(121,168,255,0.5)]"></div>
+</div>
+<div class="flex items-center gap-2 text-text-tertiary font-code-mono text-[10px]">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>Found 4 active nodes. Awaiting authentication challenge...</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detected Nodes Grid -->
+<div class="bg-panel-bg border border-border-subtle p-6 rounded flex-1">
+<header class="flex justify-between items-center mb-4">
+<h2 class="font-panel-header text-panel-header text-text-primary uppercase">Detected Grid Nodes</h2>
+<span class="font-label-caps text-[10px] text-slate-500 bg-slate-950 px-2 py-1 border border-border-subtle rounded">AUTO-UPDATE: ON</span>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<!-- Node Card 1 -->
+<div class="p-3 bg-slate-950 border border-border-subtle rounded group cursor-pointer hover:border-accent-blue/50 transition-all">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-accent-blue/10 flex items-center justify-center text-accent-blue">
+<span class="material-symbols-outlined">dns</span>
+</div>
+<div>
+<div class="font-bold text-text-primary text-xs uppercase">Node-Alpha-01</div>
+<div class="text-[10px] text-text-tertiary font-code-mono">192.168.1.42</div>
+</div>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+</div>
+<div class="flex gap-2">
+<span class="px-1.5 py-0.5 bg-slate-900 text-[9px] text-accent-blue rounded border border-accent-blue/20">READY</span>
+<span class="px-1.5 py-0.5 bg-slate-900 text-[9px] text-text-tertiary rounded border border-border-subtle">LATENCY: 12ms</span>
+</div>
+</div>
+<!-- Node Card 2 -->
+<div class="p-3 bg-slate-950 border border-border-subtle rounded group cursor-pointer hover:border-accent-blue/50 transition-all">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div>
+<div class="font-bold text-text-primary text-xs uppercase">Compute-Cluster</div>
+<div class="text-[10px] text-text-tertiary font-code-mono">192.168.1.108</div>
+</div>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-status-error animate-pulse"></span>
+</div>
+<div class="flex gap-2">
+<span class="px-1.5 py-0.5 bg-slate-900 text-[9px] text-status-error rounded border border-status-error/20 uppercase">Locked</span>
+<span class="px-1.5 py-0.5 bg-slate-900 text-[9px] text-text-tertiary rounded border border-border-subtle">AUTH ERROR</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Inspector / Recent Services -->
+<aside class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<!-- Inspector Pane -->
+<div class="bg-panel-bg border border-border-subtle rounded flex flex-col h-full overflow-hidden">
+<header class="bg-slate-950 p-4 border-b border-border-subtle">
+<span class="font-panel-header text-panel-header text-accent-amber uppercase">Node Inspector</span>
+</header>
+<div class="p-4 space-y-6">
+<!-- Visual Graphic -->
+<div class="aspect-video bg-slate-950 border border-border-subtle rounded relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-accent-amber via-transparent to-transparent"></div>
+<div class="w-24 h-24 rounded-full border border-accent-amber/30 flex items-center justify-center relative">
+<div class="absolute w-full h-full border border-dashed border-accent-amber/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
+<span class="material-symbols-outlined text-accent-amber text-4xl" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="absolute bottom-2 right-2 text-[10px] font-code-mono text-slate-600">SYSCAP: 0x4f32</div>
+</div>
+<!-- Property Grid -->
+<div class="space-y-4">
+<h3 class="font-label-caps text-label-caps text-text-tertiary border-b border-border-subtle pb-1 uppercase">Parameters</h3>
+<div class="grid grid-cols-2 gap-y-3 gap-x-4">
+<div class="text-[11px] text-text-secondary">Handshake Protocol</div>
+<div class="text-[11px] text-primary-fixed text-right font-code-mono">TLS-RSA-256</div>
+<div class="text-[11px] text-text-secondary">Session Persistence</div>
+<div class="text-[11px] text-primary-fixed text-right font-code-mono">ENABLED</div>
+<div class="text-[11px] text-text-secondary">Auto-Restart</div>
+<div class="text-[11px] text-primary-fixed text-right font-code-mono">ON_FAILURE</div>
+<div class="text-[11px] text-text-secondary">Discovery Range</div>
+<div class="text-[11px] text-primary-fixed text-right font-code-mono">GLOBAL</div>
+</div>
+</div>
+<!-- Recent Logs -->
+<div class="space-y-4">
+<h3 class="font-label-caps text-label-caps text-text-tertiary border-b border-border-subtle pb-1 uppercase">Connection Log</h3>
+<div class="bg-slate-950 p-3 rounded font-code-mono text-[10px] space-y-1 h-32 overflow-y-auto">
+<div class="text-slate-500">[14:02:11] <span class="text-accent-blue">INFO:</span> Scanning interfaces...</div>
+<div class="text-slate-500">[14:02:12] <span class="text-accent-blue">INFO:</span> Found peer eth0:192.168.1.42</div>
+<div class="text-slate-500">[14:02:15] <span class="text-accent-amber">WARN:</span> Auth token expiring in 12m</div>
+<div class="text-slate-500">[14:02:18] <span class="text-status-success">SUCC:</span> Node-Alpha handshake established</div>
+<div class="text-slate-500">[14:02:22] <span class="text-slate-300">TRCE:</span> Heartbeat signal sent to local:8000</div>
+</div>
+</div>
+</div>
+<!-- Footer CTA -->
+<div class="mt-auto border-t border-border-subtle p-4 bg-slate-950/50">
+<button class="w-full py-2 border border-accent-amber/50 text-accent-amber font-label-caps text-[11px] uppercase hover:bg-accent-amber/10 transition-colors tracking-widest">
+                                Export Config (JSON)
+                            </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Status Bottom Bar -->
+<footer class="h-8 bg-slate-900 border-t border-slate-800 flex items-center px-4 justify-between font-code-mono text-[10px] text-slate-500 shrink-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-accent-amber rounded-full animate-pulse"></span>
+<span>LINK ESTABLISHED: LOCAL-8000</span>
+</div>
+<div>CPU: 14.2%</div>
+<div>MEM: 4.8GB / 32GB</div>
+</div>
+<div class="flex items-center gap-4">
+<span>VER: 4.2.1-STABLE</span>
+<span class="material-symbols-outlined text-[14px]">cloud_done</span>
+</div>
+</footer>
+</div>
+</body></html>

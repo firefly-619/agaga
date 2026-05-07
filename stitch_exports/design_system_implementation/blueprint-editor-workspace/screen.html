@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blueprint Editor - OS-CORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#004491",
+                      "on-tertiary-container": "#00516f",
+                      "background": "#18120d",
+                      "secondary-fixed": "#d7e2ff",
+                      "on-primary-container": "#6e4000",
+                      "outline": "#9f8e7f",
+                      "on-surface-variant": "#d6c3b3",
+                      "accent-blue": "#79a8ff",
+                      "surface-tint": "#ffb86e",
+                      "on-surface": "#ede0d7",
+                      "primary": "#ffcd9e",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "inverse-surface": "#ede0d7",
+                      "surface-container-low": "#201a15",
+                      "text-tertiary": "#7f90aa",
+                      "on-tertiary": "#003549",
+                      "secondary": "#acc7ff",
+                      "on-secondary-fixed": "#001a40",
+                      "on-error": "#690005",
+                      "surface-container": "#251e19",
+                      "on-tertiary-fixed": "#001e2c",
+                      "tertiary-container": "#79c4ee",
+                      "on-secondary-container": "#9abcff",
+                      "error": "#ffb4ab",
+                      "text-primary": "#f4efe6",
+                      "surface-dim": "#18120d",
+                      "secondary-fixed-dim": "#acc7ff",
+                      "inverse-on-surface": "#362f29",
+                      "on-error-container": "#ffdad6",
+                      "inverse-primary": "#885209",
+                      "surface-bright": "#3f3832",
+                      "status-success": "#7bcea6",
+                      "secondary-container": "#00499a",
+                      "tertiary-fixed": "#c4e7ff",
+                      "primary-fixed": "#ffdcbd",
+                      "surface-container-high": "#2f2923",
+                      "surface-container-lowest": "#120d08",
+                      "tertiary": "#a8deff",
+                      "outline-variant": "#524438",
+                      "border-subtle": "rgba(127, 144, 170, 0.2)",
+                      "surface-container-highest": "#3b332d",
+                      "error-container": "#93000a",
+                      "page-bg": "#040b14",
+                      "on-primary-fixed-variant": "#693c00",
+                      "surface-variant": "#3b332d",
+                      "accent-amber": "#f4ac60",
+                      "on-background": "#ede0d7",
+                      "primary-container": "#f4ac60",
+                      "on-primary": "#492900",
+                      "tertiary-fixed-dim": "#85cffa",
+                      "glass-surface": "rgba(7, 17, 29, 0.6)",
+                      "panel-bg": "#07111d",
+                      "on-secondary": "#002f67",
+                      "primary-fixed-dim": "#ffb86e",
+                      "on-primary-fixed": "#2c1600",
+                      "text-secondary": "#b5c2d8",
+                      "surface": "#18120d",
+                      "status-error": "#ff8a93"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "row-height-md": "44px",
+                      "row-height-sm": "32px",
+                      "panel-padding": "16px",
+                      "topbar-height": "40px",
+                      "inspector-width": "320px",
+                      "gutter": "12px",
+                      "rail-width": "72px"
+              },
+              "fontFamily": {
+                      "body-dense": [
+                              "Inter"
+                      ],
+                      "code-mono": [
+                              "monospace"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "route-title": [
+                              "Space Grotesk"
+                      ],
+                      "panel-header": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "body-dense": [
+                              "0.8125rem",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-mono": [
+                              "0.75rem",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "0.6875rem",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.03em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "route-title": [
+                              "1.5rem",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "panel-header": [
+                              "0.875rem",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(127, 144, 170, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(127, 144, 170, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-page-bg text-text-primary h-screen w-screen overflow-hidden flex font-body-dense text-body-dense">
+<!-- SideNavBar (from JSON) -->
+<nav class="fixed left-0 top-0 h-full z-50 w-rail-width border-r border-slate-800/50 flex flex-col items-center py-4 bg-slate-950 dark:bg-[#07111d]">
+<div class="mb-8 flex flex-col items-center">
+<span class="text-amber-500 font-black tracking-tighter text-xl mb-1">OS-CORE</span>
+<span class="font-['Space_Grotesk'] text-[9px] uppercase tracking-wider font-bold text-slate-500">V1.0.4-STABLE</span>
+</div>
+<div class="flex flex-col w-full gap-2 flex-grow">
+<!-- Projects -->
+<a class="text-slate-500 flex flex-col items-center justify-center py-4 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 w-full" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">folder_open</span>
+<span class="font-['Space_Grotesk'] text-[11px] uppercase tracking-wider font-bold">Projects</span>
+</a>
+<!-- Blueprint (Active) -->
+<a class="text-amber-500 border-l-2 border-amber-500 bg-amber-500/5 flex flex-col items-center justify-center py-4 transition-all duration-200 ease-in-out active:scale-95 w-full" href="#">
+<span class="material-symbols-outlined mb-1 text-xl" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="font-['Space_Grotesk'] text-[11px] uppercase tracking-wider font-bold">Blueprint</span>
+</a>
+<!-- Terminal -->
+<a class="text-slate-500 flex flex-col items-center justify-center py-4 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 w-full" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">terminal</span>
+<span class="font-['Space_Grotesk'] text-[11px] uppercase tracking-wider font-bold">Terminal</span>
+</a>
+<!-- Assets -->
+<a class="text-slate-500 flex flex-col items-center justify-center py-4 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 w-full" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">inventory_2</span>
+<span class="font-['Space_Grotesk'] text-[11px] uppercase tracking-wider font-bold">Assets</span>
+</a>
+<!-- Network -->
+<a class="text-slate-500 flex flex-col items-center justify-center py-4 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 w-full" href="#">
+<span class="material-symbols-outlined mb-1 text-xl">hub</span>
+<span class="font-['Space_Grotesk'] text-[11px] uppercase tracking-wider font-bold">Network</span>
+</a>
+</div>
+<div class="mt-auto pt-4 w-full px-2">
+<button class="w-full bg-accent-amber text-on-primary py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-fixed-dim transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bug_report</span>
+                Infect
+            </button>
+<div class="mt-4 flex justify-center w-full">
+<img alt="System Identity" class="w-8 h-8 rounded-full border border-border-subtle" data-alt="Dark stylized tech avatar for System Identity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1gFyL58J9fvUurJH_SrXa1fJz4caEf3S4Gut12cBpqIKqKb-SjDI_qQiN2FaRwy88mbVuQPnraVRRrRL-iNFUdQMTCyXEW_0qJ8yHEzkN2ppVQsHMQy_sK-AR2ctyWfZhPTYVPUszPp89K2dwDfKC8mxBiQLmuRjY6WcROx4WidZOz13XgAeJxKewVGG-ky0Y_8yhonwok2RmxK0ablWOsHv953lgBfgBrwSENM7KrKNtdoqPxpWyAuySVVo-4AbPxFO10SrWaho"/>
+</div>
+</div>
+</nav>
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 left-rail-width right-0 flex items-center justify-between px-6 z-40 h-topbar-height w-[calc(100%-72px)] border-b border-slate-800/50 bg-slate-950/80 backdrop-blur-md">
+<div class="flex items-center gap-6">
+<div class="text-amber-500 font-bold text-base">CONTROL_ROOM</div>
+<nav class="flex gap-4 h-full items-end">
+<a class="text-slate-500 hover:text-slate-300 font-['Space_Grotesk'] text-xs tracking-widest font-medium hover:bg-amber-500/10 hover:text-amber-400 transition-colors duration-150 h-full flex items-center px-2" href="#">Diagnostic</a>
+<a class="text-amber-500 font-bold border-b-2 border-amber-500 pb-[calc(10px-2px)] font-['Space_Grotesk'] text-xs tracking-widest hover:bg-amber-500/10 hover:text-amber-400 transition-colors duration-150 h-full flex items-center px-2" href="#">Health</a>
+<a class="text-slate-500 hover:text-slate-300 font-['Space_Grotesk'] text-xs tracking-widest font-medium hover:bg-amber-500/10 hover:text-amber-400 transition-colors duration-150 h-full flex items-center px-2" href="#">Telemetry</a>
+<a class="text-slate-500 hover:text-slate-300 font-['Space_Grotesk'] text-xs tracking-widest font-medium hover:bg-amber-500/10 hover:text-amber-400 transition-colors duration-150 h-full flex items-center px-2" href="#">Registry</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-1 border-r border-border-subtle pr-4">
+<button class="p-1 text-text-secondary hover:text-accent-amber transition-colors rounded-DEFAULT hover:bg-surface-variant"><span class="material-symbols-outlined text-lg">security</span></button>
+<button class="p-1 text-text-secondary hover:text-accent-amber transition-colors rounded-DEFAULT hover:bg-surface-variant"><span class="material-symbols-outlined text-lg">sensors</span></button>
+<button class="p-1 text-text-secondary hover:text-accent-amber transition-colors rounded-DEFAULT hover:bg-surface-variant"><span class="material-symbols-outlined text-lg">settings</span></button>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-border-subtle text-text-primary rounded-DEFAULT hover:bg-surface-variant transition-colors font-label-caps text-label-caps">Undo</button>
+<button class="px-3 py-1 bg-accent-amber text-on-primary rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors font-label-caps text-label-caps">Compile</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace Area -->
+<main class="ml-rail-width mt-topbar-height w-[calc(100%-72px)] h-[calc(100vh-40px)] flex bg-page-bg">
+<!-- Left Sub-Nav (Blueprint Index) -->
+<aside class="w-[200px] border-r border-border-subtle bg-panel-bg flex flex-col flex-shrink-0 z-10 hidden lg:flex">
+<div class="p-3 border-b border-border-subtle bg-surface-dim">
+<h2 class="font-panel-header text-panel-header text-text-primary uppercase">Blueprint Index</h2>
+</div>
+<div class="flex-grow overflow-y-auto p-2">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-2 px-2 py-1.5 rounded-DEFAULT bg-surface-variant/50 border border-border-subtle text-accent-blue hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">account_tree</span>
+<span class="truncate">combat_route_main</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2 py-1.5 rounded-DEFAULT text-text-secondary hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">account_tree</span>
+<span class="truncate">stealth_sequence_a</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2 py-1.5 rounded-DEFAULT text-text-secondary hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">account_tree</span>
+<span class="truncate">dialogue_tree_npc1</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 px-2 py-1.5 rounded-DEFAULT text-text-secondary hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">account_tree</span>
+<span class="truncate">loot_distribution_logic</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="p-3 border-t border-border-subtle mt-auto">
+<button class="w-full flex items-center justify-center gap-1 py-1.5 border border-border-subtle border-dashed text-text-secondary hover:text-accent-amber hover:border-accent-amber/50 rounded-DEFAULT transition-all font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">add</span> NEW GRAPH
+                 </button>
+</div>
+</aside>
+<!-- Center Canvas Area -->
+<section class="flex-grow flex flex-col relative overflow-hidden bg-[#0a111a]">
+<!-- Canvas Toolbar -->
+<div class="h-row-height-md border-b border-border-subtle bg-panel-bg flex items-center justify-between px-4 z-20 absolute top-0 left-0 right-0 glass-surface backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<span class="font-code-mono text-code-mono text-text-secondary">/graphs/combat/combat_route_main.bp</span>
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-status-success/20 text-status-success font-label-caps text-[9px] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> DRAFT DIRTY
+                    </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-border-subtle text-text-primary rounded-DEFAULT hover:bg-surface-variant transition-colors font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add_box</span> Add Node
+                    </button>
+<button class="px-3 py-1 border border-border-subtle text-text-primary rounded-DEFAULT hover:bg-surface-variant transition-colors font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">save</span> Save Blueprint
+                    </button>
+</div>
+</div>
+<!-- Canvas Workspace -->
+<div class="flex-grow grid-bg relative w-full h-full pt-row-height-md pb-[120px] overflow-hidden cursor-grab active:cursor-grabbing">
+<!-- Node 1: Entry -->
+<div class="absolute top-[100px] left-[150px] w-[200px] bg-panel-bg border border-border-subtle rounded-DEFAULT shadow-lg flex flex-col overflow-hidden">
+<div class="bg-status-success/20 px-3 py-1.5 border-b border-border-subtle flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-status-success">login</span>
+<span class="font-panel-header text-[11px] text-text-primary uppercase tracking-wider">On Combat Enter</span>
+</div>
+<div class="p-3 flex flex-col gap-2">
+<div class="flex justify-between items-center text-[10px] font-code-mono">
+<span class="text-text-tertiary">Trigger ID</span>
+<span class="text-accent-amber">zone_alpha_01</span>
+</div>
+<div class="flex justify-end mt-2">
+<div class="w-3 h-3 rounded-full border border-border-subtle bg-surface-dim hover:bg-accent-amber/50 cursor-pointer relative right-[-18px]"></div>
+</div>
+</div>
+</div>
+<!-- Directed Edge (SVG) -->
+<svg class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 1;">
+<path d="M 350 145 C 450 145, 450 220, 550 220" fill="none" marker-end="url(#arrowhead)" stroke="#79a8ff" stroke-width="2"></path>
+<defs>
+<marker id="arrowhead" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="#79a8ff" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+</svg>
+<!-- Node 2: Logic Block -->
+<div class="absolute top-[170px] left-[550px] w-[240px] bg-panel-bg border border-accent-blue/50 shadow-[0_0_15px_rgba(121,168,255,0.15)] rounded-DEFAULT flex flex-col overflow-hidden z-10">
+<div class="bg-accent-blue/20 px-3 py-1.5 border-b border-border-subtle flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-accent-blue">functions</span>
+<span class="font-panel-header text-[11px] text-text-primary uppercase tracking-wider">Evaluate Threat</span>
+</div>
+<div class="p-3 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="w-3 h-3 rounded-full border border-accent-blue bg-surface-dim relative left-[-18px]"></div>
+<span class="text-[10px] font-code-mono text-text-secondary flex-grow px-2">Exec In</span>
+</div>
+<div class="flex justify-between items-center bg-surface-variant/30 p-1.5 rounded-DEFAULT border border-border-subtle">
+<span class="text-[10px] text-text-secondary">Radius</span>
+<span class="text-[10px] font-code-mono text-accent-amber">50.0m</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="text-[10px] font-code-mono text-text-secondary flex-grow text-right pr-2">True (Threat)</span>
+<div class="w-3 h-3 rounded-full border border-border-subtle bg-surface-dim hover:bg-status-success/50 cursor-pointer relative right-[-18px]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-code-mono text-text-secondary flex-grow text-right pr-2">False (Clear)</span>
+<div class="w-3 h-3 rounded-full border border-border-subtle bg-surface-dim hover:bg-status-error/50 cursor-pointer relative right-[-18px]"></div>
+</div>
+</div>
+</div>
+<!-- Minimap -->
+<div class="absolute bottom-[140px] right-6 w-[180px] h-[120px] bg-glass-surface backdrop-blur-md border border-border-subtle rounded-DEFAULT p-2 z-20">
+<div class="w-full h-full bg-surface-dim/50 rounded-DEFAULT border border-border-subtle/50 relative">
+<!-- Minimap Viewport Indicator -->
+<div class="absolute top-[20%] left-[20%] w-[40%] h-[40%] border border-accent-blue/50 bg-accent-blue/10 rounded-[1px]"></div>
+<!-- Minimap Nodes -->
+<div class="absolute top-[30%] left-[25%] w-3 h-2 bg-status-success/50 rounded-[1px]"></div>
+<div class="absolute top-[40%] left-[45%] w-4 h-3 bg-accent-blue/50 rounded-[1px]"></div>
+</div>
+</div>
+</div>
+<!-- Publish Queue & Logs Panel -->
+<div class="h-[120px] absolute bottom-0 left-0 right-0 border-t border-border-subtle bg-panel-bg flex z-30">
+<!-- Queue Timeline -->
+<div class="w-[300px] border-r border-border-subtle p-3 flex flex-col gap-2 overflow-y-auto">
+<h3 class="font-label-caps text-label-caps text-text-tertiary mb-1">Publish Queue</h3>
+<!-- Job 1: Running -->
+<div class="flex items-start gap-2 bg-surface-variant/30 p-2 rounded-DEFAULT border border-accent-amber/30">
+<span class="material-symbols-outlined text-[14px] text-accent-amber animate-spin" style="animation-duration: 3s;">sync</span>
+<div class="flex flex-col">
+<span class="font-code-mono text-[10px] text-accent-amber">JOB-A7B9-RUNNING</span>
+<span class="text-[9px] text-text-secondary truncate w-[200px]">Compiling combat_route_main...</span>
+</div>
+</div>
+<!-- Job 2: Completed -->
+<div class="flex items-start gap-2 p-2">
+<span class="material-symbols-outlined text-[14px] text-status-success">check_circle</span>
+<div class="flex flex-col">
+<span class="font-code-mono text-[10px] text-text-primary">JOB-A7B8-SUCCESS</span>
+<span class="text-[9px] text-text-tertiary truncate w-[200px]">stealth_sequence_a injected</span>
+</div>
+</div>
+</div>
+<!-- Terminal Logs -->
+<div class="flex-grow bg-surface-dim p-3 font-code-mono text-code-mono overflow-y-auto">
+<div class="text-text-tertiary mb-1">// Diagnostic Output Stream</div>
+<div class="text-status-success">[14:32:01] INF: Graph validated. 0 Errors, 0 Warnings.</div>
+<div class="text-text-secondary">[14:32:02] SYS: Initiating compilation for target node network...</div>
+<div class="text-accent-blue">[14:32:04] DBG: Optimizing pathfinding heuristics (depth=4)</div>
+<div class="text-accent-amber">[14:32:05] WRN: Node 'Evaluate Threat' has unbounded iteration potential.</div>
+</div>
+</div>
+</section>
+<!-- Right Inspector Pane -->
+<aside class="w-inspector-width border-l border-border-subtle bg-panel-bg flex flex-col flex-shrink-0 z-40 h-full overflow-hidden">
+<div class="h-row-height-md border-b border-border-subtle px-4 flex items-center bg-surface-dim">
+<h2 class="font-panel-header text-panel-header text-text-primary uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-accent-blue">info</span>
+                    Blueprint Inspector
+                </h2>
+</div>
+<div class="flex-grow overflow-y-auto">
+<!-- Global Context Section -->
+<div class="border-b border-border-subtle">
+<div class="px-4 py-2 bg-surface-variant/30 border-b border-border-subtle/50 cursor-pointer flex justify-between items-center hover:bg-surface-variant transition-colors">
+<span class="font-label-caps text-[10px] text-text-secondary uppercase">Graph Properties</span>
+<span class="material-symbols-outlined text-[14px] text-text-tertiary">expand_more</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-[9px] text-text-tertiary">Graph ID</label>
+<input class="w-full bg-surface-dim border border-border-subtle rounded-DEFAULT px-2 py-1.5 font-code-mono text-[11px] text-text-primary focus:outline-none focus:border-accent-amber/50" readonly="" type="text" value="combat_route_main"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-[9px] text-text-tertiary">Execution Mode</label>
+<select class="w-full bg-surface-dim border border-border-subtle rounded-DEFAULT px-2 py-1.5 font-code-mono text-[11px] text-text-primary focus:outline-none focus:border-accent-amber/50 appearance-none">
+<option>Asynchronous</option>
+<option>Synchronous Block</option>
+<option>Tick-based</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Focused Node Section -->
+<div class="border-b border-border-subtle">
+<div class="px-4 py-2 bg-accent-blue/10 border-b border-border-subtle/50 flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-accent-blue uppercase">Selected Node: Evaluate Threat</span>
+</div>
+<div class="p-4 flex flex-col gap-4">
+<!-- Property Grid -->
+<div class="flex items-center gap-2">
+<span class="w-[80px] font-label-caps text-[9px] text-text-tertiary">Node ID</span>
+<span class="font-code-mono text-[10px] text-text-secondary flex-grow">eval_threat_01</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-[9px] text-text-tertiary">Search Radius (m)</label>
+<div class="flex relative">
+<input class="w-full bg-surface-dim border border-accent-amber/50 shadow-[0_0_5px_rgba(244,172,96,0.2)] rounded-DEFAULT pl-2 pr-8 py-1.5 font-code-mono text-[11px] text-text-primary focus:outline-none" type="number" value="50.0"/>
+<span class="absolute right-2 top-1.5 font-code-mono text-[10px] text-text-tertiary">m</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-[9px] text-text-tertiary">Target Tags</label>
+<div class="bg-surface-dim border border-border-subtle rounded-DEFAULT p-2 flex flex-wrap gap-1">
+<span class="px-1.5 py-0.5 bg-surface-variant text-text-secondary text-[10px] rounded-sm flex items-center gap-1">Hostile <span class="material-symbols-outlined text-[10px] cursor-pointer hover:text-accent-amber">close</span></span>
+<span class="px-1.5 py-0.5 bg-surface-variant text-text-secondary text-[10px] rounded-sm flex items-center gap-1">Visible <span class="material-symbols-outlined text-[10px] cursor-pointer hover:text-accent-amber">close</span></span>
+<input class="bg-transparent border-none p-0 text-[10px] text-text-primary focus:ring-0 w-[60px] ml-1" placeholder="Add tag..." type="text"/>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-border-subtle">
+<button class="w-full border border-status-error/30 text-status-error hover:bg-status-error/10 py-1.5 rounded-DEFAULT transition-colors font-label-caps text-[10px]">Delete Node</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Actions -->
+<div class="p-4 border-t border-border-subtle mt-auto bg-surface-dim">
+<button class="w-full bg-accent-blue text-on-secondary-fixed py-2 rounded-DEFAULT font-label-caps text-label-caps hover:bg-secondary-fixed-dim transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+                    Simulate Node
+                </button>
+</div>
+</aside>
+</main>
+<!-- Global Status Bar -->
+<footer class="fixed bottom-0 left-0 right-0 h-[24px] bg-slate-950 border-t border-slate-800/50 flex items-center justify-between px-2 z-50 text-[10px] font-code-mono text-text-tertiary">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1 text-accent-blue">
+<span class="material-symbols-outlined text-[12px]">account_tree</span>
+                MODE: Blueprint Editor
+            </span>
+<span class="border-l border-border-subtle pl-4 flex items-center gap-2">
+<span>GRAPH_METRICS:</span>
+<span class="text-text-primary">12 Nodes</span> | 
+                <span class="text-text-primary">18 Edges</span>
+</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+                SRV_ONLINE
+            </span>
+<span class="border-l border-border-subtle pl-3">LATENCY: <span class="text-status-success">12ms</span></span>
+</div>
+</footer>
+</body></html>

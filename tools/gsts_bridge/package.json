@@ -1,0 +1,8 @@
+{
+  "name": "gsts-bridge",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "genshin-ts": "0.1.6"
+  }
+}

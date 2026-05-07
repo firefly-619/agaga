@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(127, 144, 170, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f4ac60;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#6e4000",
+                        "glass-surface": "rgba(7, 17, 29, 0.6)",
+                        "on-secondary-fixed-variant": "#004491",
+                        "primary": "#ffcd9e",
+                        "on-primary-fixed": "#2c1600",
+                        "on-surface-variant": "#d6c3b3",
+                        "surface-bright": "#3f3832",
+                        "status-error": "#ff8a93",
+                        "on-secondary": "#002f67",
+                        "inverse-primary": "#885209",
+                        "primary-fixed": "#ffdcbd",
+                        "tertiary-container": "#79c4ee",
+                        "panel-bg": "#07111d",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#2f2923",
+                        "on-tertiary-fixed": "#001e2c",
+                        "page-bg": "#040b14",
+                        "text-tertiary": "#7f90aa",
+                        "surface-container-highest": "#3b332d",
+                        "tertiary": "#a8deff",
+                        "surface": "#18120d",
+                        "status-success": "#7bcea6",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#362f29",
+                        "tertiary-fixed-dim": "#85cffa",
+                        "border-subtle": "rgba(127, 144, 170, 0.2)",
+                        "text-secondary": "#b5c2d8",
+                        "surface-variant": "#3b332d",
+                        "on-secondary-fixed": "#001a40",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-container-lowest": "#120d08",
+                        "inverse-surface": "#ede0d7",
+                        "surface-container-low": "#201a15",
+                        "accent-blue": "#79a8ff",
+                        "primary-container": "#f4ac60",
+                        "outline": "#9f8e7f",
+                        "surface-tint": "#ffb86e",
+                        "background": "#18120d",
+                        "on-surface": "#ede0d7",
+                        "text-primary": "#f4efe6",
+                        "secondary": "#acc7ff",
+                        "surface-container": "#251e19",
+                        "on-secondary-container": "#9abcff",
+                        "on-primary-fixed-variant": "#693c00",
+                        "on-background": "#ede0d7",
+                        "on-tertiary-container": "#00516f",
+                        "secondary-fixed": "#d7e2ff",
+                        "on-primary": "#492900",
+                        "secondary-fixed-dim": "#acc7ff",
+                        "outline-variant": "#524438",
+                        "accent-amber": "#f4ac60",
+                        "surface-dim": "#18120d",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed-dim": "#ffb86e",
+                        "on-tertiary": "#003549",
+                        "secondary-container": "#00499a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "row-height-md": "44px",
+                        "inspector-width": "320px",
+                        "topbar-height": "56px",
+                        "rail-width": "240px",
+                        "row-height-sm": "32px",
+                        "panel-padding": "16px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "panel-header": ["Space Grotesk"],
+                        "label-caps": ["Inter"],
+                        "route-title": ["Space Grotesk"],
+                        "code-mono": ["monospace"],
+                        "body-dense": ["Inter"]
+                    },
+                    "fontSize": {
+                        "panel-header": ["0.875rem", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "label-caps": ["0.6875rem", {"lineHeight": "1", "letterSpacing": "0.03em", "fontWeight": "600"}],
+                        "route-title": ["1.5rem", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "code-mono": ["0.75rem", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-dense": ["0.8125rem", {"lineHeight": "1.4", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-page-bg text-on-surface font-body-dense overflow-hidden h-screen selection:bg-accent-amber selection:text-on-primary">
+<!-- Global TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-12 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
+<div class="flex items-center gap-8">
+<span class="text-lg font-black tracking-widest text-amber-400 font-['Space_Grotesk'] uppercase">CONTROL_ROOM_V1</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase text-xs font-bold transition-colors duration-150 ease-in-out text-slate-500 hover:text-amber-300 hover:bg-slate-900/50 px-2 py-1 rounded" href="#">Dashboard</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase text-xs font-bold transition-colors duration-150 ease-in-out text-amber-400 border-b border-amber-400 px-2 py-1" href="#">Editor</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase text-xs font-bold transition-colors duration-150 ease-in-out text-slate-500 hover:text-amber-300 hover:bg-slate-900/50 px-2 py-1 rounded" href="#">Inventory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-amber-400 text-on-primary px-3 py-1.5 font-['Space_Grotesk'] text-[10px] font-bold tracking-widest uppercase hover:bg-amber-300 transition-colors">COMPILE &amp; INJECT</button>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-amber-400" data-icon="dns">dns</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-amber-400" data-icon="notifications">notifications</span>
+</div>
+</div>
+</header>
+<!-- Global SideNav -->
+<aside class="fixed left-0 top-12 h-[calc(100vh-3rem)] flex flex-col items-center py-4 bg-slate-950 border-r border-slate-800/50 w-20 z-40">
+<div class="flex flex-col gap-6 items-center">
+<div class="flex flex-col items-center gap-1 group cursor-pointer text-amber-400 bg-amber-400/10 border-l-2 border-amber-400 w-full py-2">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-['Space_Grotesk'] text-[11px] font-medium tracking-tight uppercase">Project</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer text-slate-500 hover:bg-slate-900 hover:text-slate-300 w-full py-2">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-['Space_Grotesk'] text-[11px] font-medium tracking-tight uppercase">Nodes</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer text-slate-500 hover:bg-slate-900 hover:text-slate-300 w-full py-2">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-['Space_Grotesk'] text-[11px] font-medium tracking-tight uppercase">Metrics</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer text-slate-500 hover:bg-slate-900 hover:text-slate-300 w-full py-2">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-['Space_Grotesk'] text-[11px] font-medium tracking-tight uppercase">Jobs</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer text-slate-500 hover:bg-slate-900 hover:text-slate-300 w-full py-2">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Space_Grotesk'] text-[11px] font-medium tracking-tight uppercase">Settings</span>
+</div>
+</div>
+<div class="mt-auto flex flex-col items-center gap-6 w-full">
+<div class="flex flex-col items-center gap-1 group cursor-pointer text-slate-500 hover:bg-slate-900 hover:text-slate-300 w-full py-2">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Space_Grotesk'] text-[11px] font-medium tracking-tight uppercase">Help</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer text-slate-500 hover:bg-slate-900 hover:text-slate-300 w-full py-2">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-['Space_Grotesk'] text-[11px] font-medium tracking-tight uppercase">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas Area -->
+<main class="ml-20 mt-12 h-[calc(100vh-3rem)] relative bg-[#040b14] overflow-hidden">
+<!-- Background Grid/Pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#7f90aa 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+<!-- Placeholder Blueprint Editor Content -->
+<div class="p-8">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-route-title text-route-title text-text-primary uppercase">Service Configuration</h1>
+<p class="font-label-caps text-label-caps text-text-tertiary mt-1">INSTANCE_ID: 99x-FLUX-42</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-panel-bg border border-border-subtle text-text-secondary px-4 py-2 text-label-caps hover:border-accent-amber transition-all">AUTO LAYOUT</button>
+<button class="bg-accent-amber text-on-primary-container px-4 py-2 text-label-caps font-bold">DEPLOY CLUSTER</button>
+</div>
+</div>
+<!-- Asymmetric Bento Grid for main view -->
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-8 h-96 bg-panel-bg border border-border-subtle rounded relative overflow-hidden flex items-center justify-center group">
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="bg-status-success/20 border border-status-success/40 px-2 py-0.5 rounded-sm flex items-center gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-status-success"></div>
+<span class="text-[10px] font-bold text-status-success uppercase tracking-wider">Master Online</span>
+</div>
+</div>
+<div class="text-center opacity-40 group-hover:opacity-60 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-text-tertiary" data-icon="account_tree">account_tree</span>
+<p class="font-panel-header text-text-tertiary mt-2 uppercase">Core Topology Visualizer</p>
+</div>
+<!-- Minimap -->
+<div class="absolute bottom-4 right-4 w-32 h-20 bg-slate-900/60 backdrop-blur-md border border-border-subtle rounded p-1">
+<div class="w-full h-full bg-accent-amber/5 border border-accent-amber/20"></div>
+</div>
+</div>
+<div class="col-span-4 h-96 flex flex-col gap-gutter">
+<div class="flex-1 bg-panel-bg border border-border-subtle p-4 rounded">
+<h3 class="font-panel-header text-accent-amber uppercase mb-4 text-xs border-b border-border-subtle pb-2">Active Logs</h3>
+<div class="font-code-mono text-text-secondary text-[10px] space-y-1">
+<p><span class="text-text-tertiary">[14:22:01]</span> NODE_ALPHA connected via gRPC</p>
+<p><span class="text-text-tertiary">[14:22:05]</span> Handshake established: 192.168.1.42</p>
+<p><span class="text-status-success text-[10px]">[OK]</span> Sync complete: 4242 nodes parsed</p>
+<p><span class="text-status-error text-[10px]">[ERR]</span> Timeout on NODE_OMEGA_09</p>
+</div>
+</div>
+<div class="h-1/3 bg-panel-bg border border-border-subtle p-4 rounded flex items-center justify-center">
+<div class="text-center">
+<span class="font-label-caps text-text-tertiary block mb-1">AGGREGATE CPU</span>
+<span class="font-panel-header text-2xl text-text-primary">14.8%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE UP NODE INSPECTOR -->
+<section class="absolute bottom-0 inset-x-0 bg-panel-bg border-t border-border-subtle shadow-2xl z-50 transform transition-transform duration-300 translate-y-0 flex flex-col h-[65%]">
+<!-- Header Strip -->
+<div class="flex items-center justify-between px-8 py-6 border-b border-border-subtle">
+<div class="flex items-center gap-6">
+<div>
+<h2 class="font-route-title text-route-title text-accent-amber">NODE-ALPHA-01</h2>
+<div class="flex items-center gap-3 mt-1">
+<span class="font-code-mono text-text-secondary text-xs">IP_ADDR: 192.168.1.42</span>
+<span class="w-1 h-1 rounded-full bg-text-tertiary"></span>
+<span class="font-label-caps text-text-tertiary uppercase">Local_Grid_04</span>
+</div>
+</div>
+<div class="bg-status-success/10 border border-status-success/30 px-3 py-1 rounded-sm flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_8px_rgba(123,206,166,0.6)]"></div>
+<span class="font-panel-header text-[11px] text-status-success uppercase tracking-widest">OPERATIONAL</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-transparent border border-status-error text-status-error hover:bg-status-error hover:text-on-error px-4 py-2 font-panel-header text-xs transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span>
+                        DISCONNECT NODE
+                    </button>
+<button class="flex items-center gap-2 bg-accent-amber text-on-primary-container hover:bg-primary-container px-4 py-2 font-panel-header text-xs transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+                        REBOOT SERVICE
+                    </button>
+</div>
+</div>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-8 grid grid-cols-12 gap-8">
+<!-- Left Column: Metrics & Hardware -->
+<div class="col-span-7 space-y-8">
+<!-- Metrics Grid -->
+<div>
+<h3 class="font-label-caps text-text-tertiary uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="analytics">analytics</span>
+                            Live Metrics
+                        </h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-slate-900/40 border border-border-subtle p-4 rounded">
+<span class="font-label-caps text-text-tertiary text-[10px] block mb-1">LATENCY</span>
+<span class="font-panel-header text-xl text-text-primary">12ms</span>
+<div class="w-full bg-border-subtle h-[2px] mt-3">
+<div class="bg-accent-blue h-full w-[12%] shadow-[0_0_4px_#79a8ff]"></div>
+</div>
+</div>
+<div class="bg-slate-900/40 border border-border-subtle p-4 rounded">
+<span class="font-label-caps text-text-tertiary text-[10px] block mb-1">UPTIME</span>
+<span class="font-panel-header text-xl text-text-primary">14d 02h</span>
+</div>
+<div class="bg-slate-900/40 border border-border-subtle p-4 rounded">
+<span class="font-label-caps text-text-tertiary text-[10px] block mb-1">CONNECTION</span>
+<span class="font-panel-header text-xl text-status-success">STABLE</span>
+</div>
+</div>
+</div>
+<!-- Hardware Stats -->
+<div>
+<h3 class="font-label-caps text-text-tertiary uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="memory">memory</span>
+                            Hardware Utilization
+                        </h3>
+<div class="space-y-6 bg-slate-900/40 border border-border-subtle p-6 rounded">
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span class="text-text-secondary uppercase">CPU Load</span>
+<span class="text-text-primary">42%</span>
+</div>
+<div class="w-full bg-page-bg h-2 rounded-full overflow-hidden border border-border-subtle">
+<div class="h-full bg-accent-amber w-[42%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span class="text-text-secondary uppercase">RAM Usage</span>
+<span class="text-text-primary">2.4 / 8GB</span>
+</div>
+<div class="w-full bg-page-bg h-2 rounded-full overflow-hidden border border-border-subtle">
+<div class="h-full bg-accent-blue w-[30%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span class="text-text-secondary uppercase">Disk I/O</span>
+<span class="text-text-primary">Burst Activity</span>
+</div>
+<div class="w-full bg-page-bg h-2 rounded-full overflow-hidden border border-border-subtle flex">
+<div class="h-full bg-text-tertiary w-[5%] mr-[1%]"></div>
+<div class="h-full bg-text-tertiary w-[2%] mr-[1%]"></div>
+<div class="h-full bg-status-success w-[8%] shadow-[0_0_8px_#7bcea6]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Services & Logs -->
+<div class="col-span-5 flex flex-col gap-8">
+<div>
+<h3 class="font-label-caps text-text-tertiary uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="settings_input_component">settings_input_component</span>
+                            Running Services
+                        </h3>
+<div class="space-y-2">
+<!-- Service Row -->
+<div class="flex items-center justify-between p-3 bg-slate-900/20 border border-border-subtle hover:bg-slate-900/60 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-tertiary group-hover:text-accent-amber text-lg" data-icon="bolt">bolt</span>
+<span class="font-panel-header text-xs text-text-primary">fastapi-service</span>
+</div>
+<span class="font-label-caps text-[10px] text-status-success bg-status-success/10 px-2 py-0.5 border border-status-success/20">RUNNING</span>
+</div>
+<!-- Service Row -->
+<div class="flex items-center justify-between p-3 bg-slate-900/20 border border-border-subtle hover:bg-slate-900/60 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-tertiary group-hover:text-accent-amber text-lg" data-icon="schema">schema</span>
+<span class="font-panel-header text-xs text-text-primary">node-graph-engine</span>
+</div>
+<span class="font-label-caps text-[10px] text-text-tertiary bg-text-tertiary/10 px-2 py-0.5 border border-text-tertiary/20">IDLE</span>
+</div>
+<!-- Service Row -->
+<div class="flex items-center justify-between p-3 bg-slate-900/20 border border-border-subtle hover:bg-slate-900/60 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-tertiary group-hover:text-accent-amber text-lg" data-icon="sensors">sensors</span>
+<span class="font-panel-header text-xs text-text-primary">websocket-bridge</span>
+</div>
+<span class="font-label-caps text-[10px] text-accent-blue bg-accent-blue/10 px-2 py-0.5 border border-accent-blue/20">ACTIVE</span>
+</div>
+</div>
+</div>
+<!-- Mini Visual -->
+<div class="flex-1 rounded border border-border-subtle bg-page-bg overflow-hidden relative p-4 group">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30 group-hover:opacity-40 transition-opacity" data-alt="abstract close-up of computer server rack with blinking blue and amber leds in a dark climate controlled room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnu1s1QBw7zS-PGLDeFKPogopuszVUkCWzLlBDV8j004BHqsW2Zlbrx4vLR0lqjU30ebRBw5OlIV4Ew3-gmtBP4679ntlmqVbeI76HzECLw6NyM3OWDxiDFpJJbaP-GAh3HIBjIP6Wa46kgcUfBn40X96C0mu7zP8x0XiXZhVVyX_8z0YEkrlIGUTOYgGBtECaqmrukAbiO9lOOobc6QC2lQsHlsxGaRUOL1bnpVej7HI0UxV9hnPF-UVHnRc58N7YoejdrXIBk7g"/>
+<div class="relative z-10 h-full flex flex-col justify-between">
+<span class="font-label-caps text-[9px] text-accent-amber tracking-[0.2em]">PHYSICAL_NODE_SCAN</span>
+<div class="space-y-1">
+<div class="w-full h-1 bg-border-subtle relative overflow-hidden">
+<div class="absolute h-full bg-accent-amber w-1/4 animate-pulse"></div>
+</div>
+<p class="font-code-mono text-[9px] text-text-tertiary uppercase">Thermal: 42°C | Fan: 1800RPM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Meta -->
+<div class="px-8 py-3 bg-slate-950 flex items-center justify-between border-t border-border-subtle">
+<div class="flex gap-6 text-[10px] font-label-caps text-text-tertiary">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> DATA_STREAM: SYNCED</span>
+<span class="flex items-center gap-1">CERT_AUTH: VALID</span>
+<span class="flex items-center gap-1">REGION: EU-WEST-1</span>
+</div>
+<div class="font-code-mono text-[10px] text-text-tertiary opacity-50">
+                    HASH: 0x82F4_BBA1_99C2
+                </div>
+</div>
+</section>
+</main>
+<!-- FAB Button (Contextual for Editor) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-accent-amber text-on-primary-container rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform active:scale-95 z-[60]">
+<span class="material-symbols-outlined font-bold" data-icon="add">add</span>
+</button>
+</body></html>

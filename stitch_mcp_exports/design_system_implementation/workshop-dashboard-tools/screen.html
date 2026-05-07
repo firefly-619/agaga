@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workshop Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#004491",
+                        "on-tertiary-container": "#00516f",
+                        "background": "#18120d",
+                        "secondary-fixed": "#d7e2ff",
+                        "on-primary-container": "#6e4000",
+                        "outline": "#9f8e7f",
+                        "on-surface-variant": "#d6c3b3",
+                        "accent-blue": "#79a8ff",
+                        "surface-tint": "#ffb86e",
+                        "on-surface": "#ede0d7",
+                        "primary": "#ffcd9e",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "inverse-surface": "#ede0d7",
+                        "surface-container-low": "#201a15",
+                        "text-tertiary": "#7f90aa",
+                        "on-tertiary": "#003549",
+                        "secondary": "#acc7ff",
+                        "on-secondary-fixed": "#001a40",
+                        "on-error": "#690005",
+                        "surface-container": "#251e19",
+                        "on-tertiary-fixed": "#001e2c",
+                        "tertiary-container": "#79c4ee",
+                        "on-secondary-container": "#9abcff",
+                        "error": "#ffb4ab",
+                        "text-primary": "#f4efe6",
+                        "surface-dim": "#18120d",
+                        "secondary-fixed-dim": "#acc7ff",
+                        "inverse-on-surface": "#362f29",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#885209",
+                        "surface-bright": "#3f3832",
+                        "status-success": "#7bcea6",
+                        "secondary-container": "#00499a",
+                        "tertiary-fixed": "#c4e7ff",
+                        "primary-fixed": "#ffdcbd",
+                        "surface-container-high": "#2f2923",
+                        "surface-container-lowest": "#120d08",
+                        "tertiary": "#a8deff",
+                        "outline-variant": "#524438",
+                        "border-subtle": "rgba(127, 144, 170, 0.2)",
+                        "surface-container-highest": "#3b332d",
+                        "error-container": "#93000a",
+                        "page-bg": "#040b14",
+                        "on-primary-fixed-variant": "#693c00",
+                        "surface-variant": "#3b332d",
+                        "accent-amber": "#f4ac60",
+                        "on-background": "#ede0d7",
+                        "primary-container": "#f4ac60",
+                        "on-primary": "#492900",
+                        "tertiary-fixed-dim": "#85cffa",
+                        "glass-surface": "rgba(7, 17, 29, 0.6)",
+                        "panel-bg": "#07111d",
+                        "on-secondary": "#002f67",
+                        "primary-fixed-dim": "#ffb86e",
+                        "on-primary-fixed": "#2c1600",
+                        "text-secondary": "#b5c2d8",
+                        "surface": "#18120d",
+                        "status-error": "#ff8a93"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "row-height-md": "44px",
+                        "row-height-sm": "32px",
+                        "panel-padding": "16px",
+                        "topbar-height": "56px",
+                        "inspector-width": "320px",
+                        "gutter": "12px",
+                        "rail-width": "72px"
+                    },
+                    "fontFamily": {
+                        "body-dense": [
+                            "Inter"
+                        ],
+                        "code-mono": [
+                            "monospace"
+                        ],
+                        "label-caps": [
+                            "Inter"
+                        ],
+                        "route-title": [
+                            "Space Grotesk"
+                        ],
+                        "panel-header": [
+                            "Space Grotesk"
+                        ]
+                    },
+                    "fontSize": {
+                        "body-dense": [
+                            "0.8125rem",
+                            {
+                                "lineHeight": "1.4",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "code-mono": [
+                            "0.75rem",
+                            {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "label-caps": [
+                            "0.6875rem",
+                            {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.03em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "route-title": [
+                            "1.5rem",
+                            {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "panel-header": [
+                            "0.875rem",
+                            {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "700"
+                            }
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-page-bg text-text-primary font-body-dense h-screen w-screen overflow-hidden flex selection:bg-accent-amber/30 selection:text-accent-amber">
+<!-- SideNavBar (from JSON) -->
+<nav class="fixed left-0 top-0 h-full z-50 w-[72px] border-r border-slate-800/40 bg-slate-950 flex flex-col items-center py-4 transition-all duration-200 ease-in-out">
+<div class="mb-8 font-['Space_Grotesk'] text-[11px] uppercase tracking-wider font-bold text-amber-500 text-center px-1">
+<span class="block text-amber-500 font-black tracking-tighter text-xl mb-1">OS</span>
+</div>
+<div class="flex-1 w-full flex flex-col gap-2">
+<!-- Projects -->
+<a class="w-full flex flex-col items-center justify-center py-4 text-slate-500 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">folder_open</span>
+<span class="text-[10px] uppercase tracking-wider font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Projects</span>
+</a>
+<!-- Blueprint -->
+<a class="w-full flex flex-col items-center justify-center py-4 text-slate-500 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">account_tree</span>
+<span class="text-[10px] uppercase tracking-wider font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Blueprint</span>
+</a>
+<!-- Terminal -->
+<a class="w-full flex flex-col items-center justify-center py-4 text-slate-500 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">terminal</span>
+<span class="text-[10px] uppercase tracking-wider font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Terminal</span>
+</a>
+<!-- Assets -->
+<a class="w-full flex flex-col items-center justify-center py-4 text-amber-500 border-l-2 border-amber-500 bg-amber-500/5 transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-[10px] uppercase tracking-wider font-bold mt-1">Assets</span>
+</a>
+<!-- Network -->
+<a class="w-full flex flex-col items-center justify-center py-4 text-slate-500 hover:text-amber-400 hover:bg-slate-800/30 transition-all duration-200 ease-in-out active:scale-95 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">hub</span>
+<span class="text-[10px] uppercase tracking-wider font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Network</span>
+</a>
+</div>
+<div class="mt-auto w-full px-2">
+<button class="w-full bg-accent-amber/10 hover:bg-accent-amber/20 text-accent-amber border border-accent-amber/30 rounded py-2 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-sm mr-1">bug_report</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-wider font-bold">Infect</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-[72px] relative w-[calc(100vw-72px)] h-screen overflow-hidden">
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 left-[72px] right-0 h-10 w-full border-b border-slate-800/40 bg-slate-950/80 backdrop-blur-md flex items-center justify-between px-6 z-40 transition-colors duration-150">
+<div class="flex items-center gap-6">
+<span class="text-amber-500 font-bold text-base font-['Space_Grotesk'] tracking-widest">CONTROL_ROOM</span>
+<nav class="hidden md:flex items-center gap-6 mt-1">
+<a class="text-slate-500 hover:text-slate-300 font-['Space_Grotesk'] text-xs tracking-widest font-medium hover:bg-amber-500/10 hover:text-amber-400 transition-colors px-2 py-1 rounded" href="#">Diagnostic</a>
+<a class="text-slate-500 hover:text-slate-300 font-['Space_Grotesk'] text-xs tracking-widest font-medium hover:bg-amber-500/10 hover:text-amber-400 transition-colors px-2 py-1 rounded" href="#">Health</a>
+<a class="text-slate-500 hover:text-slate-300 font-['Space_Grotesk'] text-xs tracking-widest font-medium hover:bg-amber-500/10 hover:text-amber-400 transition-colors px-2 py-1 rounded" href="#">Telemetry</a>
+<a class="text-amber-500 font-bold border-b-2 border-amber-500 pb-1 font-['Space_Grotesk'] text-xs tracking-widest px-2 py-1" href="#">Registry</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<!-- Status Indicators for Workshop Dashboard context -->
+<div class="hidden lg:flex items-center gap-3 mr-4 px-3 py-1 bg-surface-container-high rounded border border-border-subtle">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-success shadow-[0_0_8px_rgba(123,206,166,0.6)]"></div>
+<span class="font-label-caps text-label-caps text-text-secondary">Service Online</span>
+</div>
+<div class="w-px h-3 bg-border-subtle"></div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">inventory</span>
+<span class="font-code-mono text-code-mono">Demo Package</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-slate-500 hover:text-amber-400 p-1.5 rounded hover:bg-amber-500/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]">security</span>
+</button>
+<button class="text-slate-500 hover:text-amber-400 p-1.5 rounded hover:bg-amber-500/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]">sensors</span>
+</button>
+<button class="text-slate-500 hover:text-amber-400 p-1.5 rounded hover:bg-amber-500/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+<div class="h-4 w-px bg-slate-800/50"></div>
+<button class="font-['Space_Grotesk'] text-xs tracking-widest font-medium text-slate-400 hover:text-slate-200 px-2 py-1">Undo</button>
+<button class="bg-amber-500 text-slate-950 font-['Space_Grotesk'] text-xs tracking-widest font-bold px-4 py-1.5 rounded hover:bg-amber-400 transition-colors">Compile</button>
+</div>
+</header>
+<!-- Body Area (Canvas + Inspector) -->
+<div class="flex-1 flex mt-10 h-[calc(100vh-40px)] w-full">
+<!-- Center Canvas Area -->
+<main class="flex-1 flex flex-col p-6 overflow-y-auto bg-page-bg">
+<div class="mb-6">
+<h1 class="font-route-title text-route-title text-text-primary mb-1">Workshop Dashboard</h1>
+<p class="text-text-tertiary">Command Deck / UI Authoring Suite</p>
+</div>
+<!-- Command Deck Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter">
+<!-- Preview Group -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 border-b border-border-subtle pb-2">
+<span class="material-symbols-outlined text-accent-blue text-[18px]">visibility</span>
+<h2 class="font-panel-header text-panel-header text-text-secondary uppercase tracking-wider">Preview</h2>
+</div>
+<!-- Selected Tool Card -->
+<div class="bg-panel-bg border border-accent-amber/40 rounded-lg p-4 relative overflow-hidden group cursor-pointer shadow-[0_0_15px_rgba(244,172,96,0.05)]">
+<div class="absolute inset-0 bg-accent-amber/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute top-0 left-0 w-1 h-full bg-accent-amber"></div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<div class="flex items-center gap-2">
+<div class="p-1.5 bg-accent-amber/10 rounded text-accent-amber">
+<span class="material-symbols-outlined text-[20px]">web_asset</span>
+</div>
+<h3 class="font-body-dense text-body-dense font-semibold text-text-primary">UI Preview</h3>
+</div>
+<span class="px-2 py-0.5 bg-surface-container-high border border-border-subtle rounded text-[10px] font-code-mono text-text-secondary">v2.4.1</span>
+</div>
+<p class="text-text-tertiary text-[12px] mb-4 relative z-10 line-clamp-2">Real-time canvas rendering of UI components with layout bounds and structural hierarchy visualization.</p>
+<div class="flex justify-between items-center relative z-10">
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+<span class="text-[10px] text-text-secondary font-code-mono">ACTIVE</span>
+</div>
+<span class="material-symbols-outlined text-accent-amber text-[16px] opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-[-10px] group-hover:translate-x-0 duration-200">arrow_forward</span>
+</div>
+</div>
+<!-- Planned Tool Card -->
+<div class="bg-surface-container-low border border-border-subtle rounded-lg p-4 relative overflow-hidden opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<div class="p-1.5 bg-surface-container-high rounded text-text-tertiary">
+<span class="material-symbols-outlined text-[20px]">dashboard_customize</span>
+</div>
+<h3 class="font-body-dense text-body-dense font-semibold text-text-secondary">Collage Preview</h3>
+</div>
+<span class="px-2 py-0.5 bg-surface-container-lowest border border-border-subtle rounded text-[10px] font-label-caps text-text-tertiary uppercase">Planned</span>
+</div>
+<p class="text-text-tertiary text-[12px] line-clamp-2">Multi-screen layout builder for composite UI testing.</p>
+</div>
+</div>
+<!-- Authoring Group -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 border-b border-border-subtle pb-2">
+<span class="material-symbols-outlined text-accent-blue text-[18px]">edit_square</span>
+<h2 class="font-panel-header text-panel-header text-text-secondary uppercase tracking-wider">Authoring</h2>
+</div>
+<div class="bg-panel-bg border border-border-subtle hover:border-accent-blue/40 rounded-lg p-4 relative group cursor-pointer transition-colors">
+<div class="absolute inset-0 bg-accent-blue/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<div class="flex items-center gap-2">
+<div class="p-1.5 bg-accent-blue/10 rounded text-accent-blue">
+<span class="material-symbols-outlined text-[20px]">design_services</span>
+</div>
+<h3 class="font-body-dense text-body-dense font-semibold text-text-primary">UI Workbench</h3>
+</div>
+</div>
+<p class="text-text-tertiary text-[12px] mb-4 relative z-10">Node-based editor for defining component logic, state transitions, and responsive behaviors.</p>
+<div class="flex justify-between items-center relative z-10">
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+<span class="text-[10px] text-text-secondary font-code-mono">READY</span>
+</div>
+</div>
+</div>
+<div class="bg-panel-bg border border-border-subtle hover:border-accent-blue/40 rounded-lg p-4 relative group cursor-pointer transition-colors">
+<div class="absolute inset-0 bg-accent-blue/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<div class="flex items-center gap-2">
+<div class="p-1.5 bg-accent-blue/10 rounded text-accent-blue">
+<span class="material-symbols-outlined text-[20px]">animation</span>
+</div>
+<h3 class="font-body-dense text-body-dense font-semibold text-text-primary">Effect Preview</h3>
+</div>
+</div>
+<p class="text-text-tertiary text-[12px] mb-4 relative z-10">Timeline editor for micro-interactions and motion curves.</p>
+</div>
+</div>
+<!-- Runtime Group -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 border-b border-border-subtle pb-2">
+<span class="material-symbols-outlined text-accent-blue text-[18px]">play_circle</span>
+<h2 class="font-panel-header text-panel-header text-text-secondary uppercase tracking-wider">Runtime</h2>
+</div>
+<div class="bg-panel-bg border border-border-subtle hover:border-accent-blue/40 rounded-lg p-4 relative group cursor-pointer transition-colors">
+<div class="absolute inset-0 bg-accent-blue/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-3 relative z-10">
+<div class="flex items-center gap-2">
+<div class="p-1.5 bg-accent-blue/10 rounded text-accent-blue">
+<span class="material-symbols-outlined text-[20px]">devices</span>
+</div>
+<h3 class="font-body-dense text-body-dense font-semibold text-text-primary">Local Simulation</h3>
+</div>
+</div>
+<p class="text-text-tertiary text-[12px] mb-4 relative z-10">Device-context emulator testing responsiveness and hardware API mocking.</p>
+<div class="flex justify-between items-center relative z-10">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-surface-container border border-border-subtle rounded text-[9px] font-code-mono text-text-tertiary">PORT:8080</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Inspector Pane -->
+<aside class="w-[320px] bg-panel-bg border-l border-border-subtle flex flex-col flex-shrink-0 h-full overflow-hidden relative">
+<!-- Inspector Header -->
+<div class="h-[44px] flex items-center justify-between px-4 border-b border-border-subtle bg-surface-container-low shrink-0">
+<span class="font-panel-header text-panel-header text-text-secondary uppercase tracking-widest">Inspector</span>
+<button class="text-text-tertiary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Inspector Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
+<!-- Featured Tool Details -->
+<div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-accent-amber/10 border border-accent-amber/30 rounded flex items-center justify-center text-accent-amber">
+<span class="material-symbols-outlined text-[24px]">web_asset</span>
+</div>
+<div>
+<h2 class="font-body-dense text-body-dense font-semibold text-text-primary text-lg">UI Preview</h2>
+<p class="text-text-tertiary font-code-mono text-[10px]">com.oscore.tools.uipreview</p>
+</div>
+</div>
+<!-- Property Grid -->
+<div class="flex flex-col gap-2">
+<div class="flex items-start">
+<span class="w-[100px] text-text-tertiary font-label-caps text-label-caps uppercase mt-1">Group</span>
+<span class="flex-1 text-text-secondary text-[12px]">Preview Engine</span>
+</div>
+<div class="flex items-start">
+<span class="w-[100px] text-text-tertiary font-label-caps text-label-caps uppercase mt-1">Status</span>
+<div class="flex-1 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success shadow-[0_0_4px_rgba(123,206,166,0.4)]"></span>
+<span class="text-text-secondary text-[12px]">Loaded</span>
+</div>
+</div>
+<div class="flex items-start">
+<span class="w-[100px] text-text-tertiary font-label-caps text-label-caps uppercase mt-1">Memory</span>
+<span class="flex-1 text-text-secondary font-code-mono text-[11px]">124 MB</span>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-border-subtle"></div>
+<!-- Embedded Surface Preview (Faux content) -->
+<div>
+<h3 class="font-panel-header text-panel-header text-text-secondary uppercase mb-3 text-[11px] tracking-wider">Surface Target</h3>
+<div class="w-full aspect-video bg-surface-container border border-border-subtle rounded flex items-center justify-center relative overflow-hidden mb-2">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMTI3LCAxNDQsIDE3MCwgMC4xKSIvPjwvc3ZnPg==')] opacity-50"></div>
+<div class="w-[120px] h-[80px] border border-accent-blue/30 bg-accent-blue/5 rounded flex flex-col relative z-10">
+<div class="h-2 w-full bg-accent-blue/20 rounded-t border-b border-accent-blue/30"></div>
+<div class="flex-1 p-2 flex flex-col gap-1">
+<div class="w-1/2 h-1 bg-accent-blue/20 rounded"></div>
+<div class="w-3/4 h-1 bg-accent-blue/20 rounded"></div>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 flex items-center gap-1 text-[9px] font-code-mono text-text-tertiary">
+<span>1920x1080</span>
+<span class="material-symbols-outlined text-[10px]">aspect_ratio</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-text-tertiary">Mount Point:</span>
+<span class="font-code-mono text-accent-blue">/div/app-root</span>
+</div>
+</div>
+</div>
+<!-- Inspector Footer Actions -->
+<div class="p-4 border-t border-border-subtle bg-surface-container-low shrink-0 flex flex-col gap-2">
+<button class="w-full bg-accent-amber hover:bg-accent-amber/90 text-on-primary py-2 rounded font-body-dense text-[12px] font-bold flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                        Open Tool Surface
+                    </button>
+<button class="w-full bg-transparent border border-border-subtle hover:bg-surface-container hover:text-text-primary text-text-secondary py-2 rounded font-body-dense text-[12px] transition-colors">
+                        Configure Bounds
+                    </button>
+</div>
+</aside>
+</div>
+</div>
+</body></html>

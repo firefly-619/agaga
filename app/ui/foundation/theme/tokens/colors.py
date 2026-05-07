@@ -1,0 +1,273 @@
+"""Color tokens for the global UI theme."""
+
+
+class Colors:
+    """Theme palette shared by the Qt theme system."""
+
+    # Brand colors.
+    PRIMARY = "#536A92"
+    PRIMARY_DARK = "#334662"
+    PRIMARY_LIGHT = "#A2B4CD"
+
+    SECONDARY = "#6E83A2"
+    SECONDARY_DARK = "#4A607D"
+    SECONDARY_LIGHT = "#EAF0F6"
+
+    ACCENT = "#D1B170"
+    ACCENT_LIGHT = "#E1C894"
+    ACCENT_SOFT = "#F5EEDC"
+
+    # Shell and surfaces.
+    BG_MAIN = "#E8EDF1"
+    BG_NAV = "#0F1823"
+    BG_CARD = "#F8FAFC"
+    BG_CARD_HOVER = "#F0F4F7"
+    BG_ELEVATED = "#F5F8FB"
+    BG_SELECTED = "#DFE7EF"
+    BG_SELECTED_HOVER = "#D4DEE8"
+    BG_INPUT = "#FBFCFE"
+    BG_DISABLED = "#E2E8EE"
+    BG_HEADER = "#EEF2F5"
+    BG_PANEL = "#F3F7FA"
+    BG_PANEL_ALT = "#EAF0F4"
+    BG_DARK = "#111A25"
+
+    SHELL_BACKGROUND = "#ECEFF2"
+    SHELL_ATMOSPHERE_TOP = "rgba(255, 255, 255, 0.97)"
+    SHELL_ATMOSPHERE_MID = "rgba(232, 237, 243, 0.92)"
+    SHELL_ATMOSPHERE_BOTTOM = "rgba(214, 221, 229, 0.88)"
+
+    GLASS_SURFACE = "rgba(251, 253, 255, 0.78)"
+    GLASS_SURFACE_STRONG = "rgba(250, 252, 255, 0.92)"
+    GLASS_SURFACE_SOFT = "rgba(246, 249, 252, 0.74)"
+    GLASS_PANEL = "rgba(252, 254, 255, 0.90)"
+    GLASS_BORDER = "rgba(118, 136, 156, 0.24)"
+    GLASS_BORDER_STRONG = "rgba(100, 120, 143, 0.34)"
+
+    COMMAND_SURFACE = "rgba(245, 248, 251, 0.84)"
+    COMMAND_SURFACE_STRONG = "rgba(249, 251, 253, 0.94)"
+    COMMAND_SURFACE_HOVER = "rgba(255, 255, 255, 0.98)"
+
+    RAIL_SURFACE = "rgba(15, 24, 36, 0.94)"
+    RAIL_SURFACE_ALT = "rgba(25, 39, 56, 0.90)"
+    RAIL_CARD = "rgba(255, 255, 255, 0.05)"
+    RAIL_CARD_HOVER = "rgba(255, 255, 255, 0.11)"
+    RAIL_STROKE = "rgba(255, 255, 255, 0.10)"
+
+    DECK_DARK = "rgba(17, 26, 38, 0.96)"
+    DECK_DARK_ALT = "rgba(26, 39, 54, 0.96)"
+    DECK_DARK_EDGE = "rgba(214, 224, 238, 0.14)"
+    DECK_DARK_EDGE_STRONG = "rgba(229, 237, 246, 0.22)"
+
+    # Text.
+    TEXT_LIGHT_SURFACE_PRIMARY = "#14202C"
+    TEXT_LIGHT_SURFACE_SECONDARY = "#445667"
+    TEXT_LIGHT_SURFACE_MUTED = "#5F7184"
+    TEXT_DARK_SURFACE_PRIMARY = "#F3F7FC"
+    TEXT_DARK_SURFACE_SECONDARY = "#B8C6D7"
+    TEXT_DARK_SURFACE_MUTED = "#90A0B3"
+
+    TEXT_PRIMARY = TEXT_LIGHT_SURFACE_PRIMARY
+    TEXT_SECONDARY = TEXT_LIGHT_SURFACE_SECONDARY
+    TEXT_DISABLED = "#8A99A9"
+    TEXT_HINT = TEXT_LIGHT_SURFACE_MUTED
+    TEXT_PLACEHOLDER = "#596B80"
+    TEXT_ON_PRIMARY = "#F7FAFD"
+    TEXT_LINK = PRIMARY
+    TEXT_BRAND = "#0D1722"
+
+    # Borders and dividers.
+    BORDER_LIGHT = "#D6E0E9"
+    BORDER_NORMAL = "#BCC9D7"
+    BORDER = BORDER_NORMAL
+    BORDER_DARK = "#8497AA"
+    BORDER_FOCUS = "#647BD8"
+    BORDER_GLOW = "#D8C18E"
+
+    DIVIDER = "#D9E2EA"
+    DIVIDER_DARK = "#9CADC1"
+
+    # State colors.
+    SUCCESS = "#2E9273"
+    SUCCESS_LIGHT = "#55AF93"
+    SUCCESS_BG = "#E8F7F1"
+
+    WARNING = "#B98B41"
+    WARNING_LIGHT = "#D2A762"
+    WARNING_BG = "#FCF2E2"
+
+    ERROR = "#C16469"
+    ERROR_LIGHT = "#D88489"
+    ERROR_BG = "#FBECEE"
+
+    INFO = "#557CA9"
+    INFO_LIGHT = "#7798BD"
+    INFO_BG = "#EAF1F8"
+
+    # Category colors.
+    CATEGORY = PRIMARY
+    CATEGORY_LIGHT = "#EAF0F6"
+    TEMPLATE = SECONDARY
+    TEMPLATE_LIGHT = "#EEF3F7"
+    INSTANCE = "#C67F6C"
+    INSTANCE_LIGHT = "#F6E7E1"
+    COMBAT = WARNING
+    COMBAT_LIGHT = WARNING_BG
+    MANAGEMENT = "#5D7C8D"
+    MANAGEMENT_LIGHT = "#E8EFF4"
+    COMPLETED = "#8E9CAC"
+
+    # Node categories.
+    NODE_CATEGORY_DEFAULT = "#4A9EFF"
+    NODE_CATEGORY_DEFAULT_DARK = "#3A7ACC"
+    NODE_CATEGORY_QUERY = "#2D5FE3"
+    NODE_CATEGORY_QUERY_DARK = "#1B3FA8"
+    NODE_CATEGORY_EVENT = "#FF5E9C"
+    NODE_CATEGORY_EVENT_DARK = "#C23A74"
+    NODE_CATEGORY_COMPUTE = "#2FAACB"
+    NODE_CATEGORY_COMPUTE_DARK = "#1D6F8A"
+    NODE_CATEGORY_EXECUTION = "#9CD64B"
+    NODE_CATEGORY_EXECUTION_DARK = "#6BA633"
+    NODE_CATEGORY_FLOW = "#FF9955"
+    NODE_CATEGORY_FLOW_DARK = "#E87722"
+    NODE_CATEGORY_COMPOSITE = "#AA55FF"
+    NODE_CATEGORY_COMPOSITE_DARK = "#8833DD"
+    NODE_CATEGORY_VIRTUAL_INPUT = "#AA55FF"
+    NODE_CATEGORY_VIRTUAL_INPUT_DARK = "#8833DD"
+    NODE_CATEGORY_VIRTUAL_OUTPUT = "#55AAFF"
+    NODE_CATEGORY_VIRTUAL_OUTPUT_DARK = "#3388DD"
+
+    # Todo step colors.
+    TODO_STEP_TEMPLATE_GRAPH_ROOT = "#0D47A1"
+    TODO_STEP_EVENT_FLOW_ROOT = "#006064"
+    TODO_STEP_GRAPH_CREATE_NODE = "#1B5E20"
+    TODO_STEP_GRAPH_CREATE_AND_CONNECT = "#2E7D32"
+    TODO_STEP_GRAPH_CREATE_AND_CONNECT_REVERSE = "#43A047"
+    TODO_STEP_GRAPH_CREATE_AND_CONNECT_DATA = "#00796B"
+    TODO_STEP_GRAPH_CONNECT = "#BF360C"
+    TODO_STEP_GRAPH_CONNECT_MERGED = "#D84315"
+    TODO_STEP_GRAPH_CONFIG_NODE = "#512DA8"
+    TODO_STEP_GRAPH_CONFIG_NODE_MERGED = "#673AB7"
+    TODO_STEP_GRAPH_SET_PORT_TYPES_MERGED = "#0097A7"
+    TODO_STEP_GRAPH_ADD_VARIADIC_INPUTS = "#0277BD"
+    TODO_STEP_GRAPH_ADD_DICT_PAIRS = "#01579B"
+    TODO_STEP_GRAPH_ADD_BRANCH_OUTPUTS = "#FF6F00"
+    TODO_STEP_GRAPH_CONFIG_BRANCH_OUTPUTS = "#E65100"
+    TODO_STEP_GRAPH_SIGNALS_OVERVIEW = "#006064"
+    TODO_STEP_GRAPH_BIND_SIGNAL = "#6A1B9A"
+    TODO_STEP_GRAPH_BIND_STRUCT = "#4A148C"
+
+    # Misc.
+    OVERLAY = "rgba(11, 18, 26, 0.34)"
+    SHADOW = "rgba(17, 26, 38, 0.12)"
+    SHADOW_DARK = "rgba(7, 14, 26, 0.36)"
+
+    CANVAS_RULER_BACKGROUND = "#2B2B2B"
+    CANVAS_RULER_CORNER_BACKGROUND = "#3A3A3A"
+    CANVAS_RULER_LINE = "#4A4A4A"
+    CANVAS_RULER_TEXT = "#B0B0B0"
+
+    YDEBUG_CHAIN_1 = "#B388FF"
+    YDEBUG_CHAIN_2 = "#00E5FF"
+    YDEBUG_CHAIN_3 = "#FF9100"
+    YDEBUG_CHAIN_4 = "#FF4081"
+
+    NODE_HEADER_COMPOSITE_START = "#F9FAFB"
+    NODE_HEADER_COMPOSITE_END = "#E5E7EB"
+
+    IS_DARK: bool = False
+
+    @classmethod
+    def apply_theme_palette(cls, theme_mode: str) -> None:
+        normalized_mode = theme_mode.lower()
+        if normalized_mode == "dark":
+            cls._apply_dark_overrides()
+            cls.IS_DARK = True
+        else:
+            cls._reset_to_light()
+            cls.IS_DARK = False
+
+    @classmethod
+    def _reset_to_light(cls) -> None:
+        for name, value in _LIGHT_PALETTE.items():
+            setattr(cls, name, value)
+        cls._apply_derived_tokens()
+
+    @classmethod
+    def _apply_dark_overrides(cls) -> None:
+        cls._reset_to_light()
+        for name, value in _DARK_OVERRIDES.items():
+            setattr(cls, name, value)
+        cls._apply_derived_tokens()
+
+    @classmethod
+    def _apply_derived_tokens(cls) -> None:
+        cls.BORDER = cls.BORDER_NORMAL
+
+
+_LIGHT_PALETTE = {
+    name: getattr(Colors, name)
+    for name in dir(Colors)
+    if name.isupper()
+}
+
+_DARK_OVERRIDES = {
+    "BG_MAIN": "#161D26",
+    "BG_NAV": "#0E151E",
+    "BG_CARD": "#1A222D",
+    "BG_CARD_HOVER": "#202A36",
+    "BG_ELEVATED": "#1D2631",
+    "BG_SELECTED": "#273446",
+    "BG_SELECTED_HOVER": "#314257",
+    "BG_INPUT": "#1A232F",
+    "BG_DISABLED": "#232D39",
+    "BG_HEADER": "#1E2732",
+    "BG_PANEL": "#1A222D",
+    "BG_PANEL_ALT": "#1F2935",
+    "BG_DARK": "#0F151C",
+    "SHELL_BACKGROUND": "#161D26",
+    "SHELL_ATMOSPHERE_TOP": "rgba(49, 65, 83, 0.30)",
+    "SHELL_ATMOSPHERE_MID": "rgba(32, 43, 56, 0.42)",
+    "SHELL_ATMOSPHERE_BOTTOM": "rgba(17, 24, 33, 0.82)",
+    "GLASS_SURFACE": "rgba(29, 38, 49, 0.86)",
+    "GLASS_SURFACE_STRONG": "rgba(31, 41, 54, 0.94)",
+    "GLASS_SURFACE_SOFT": "rgba(24, 32, 42, 0.78)",
+    "GLASS_PANEL": "rgba(27, 36, 47, 0.92)",
+    "GLASS_BORDER": "rgba(144, 164, 189, 0.18)",
+    "GLASS_BORDER_STRONG": "rgba(166, 186, 210, 0.28)",
+    "COMMAND_SURFACE": "rgba(29, 38, 49, 0.76)",
+    "COMMAND_SURFACE_STRONG": "rgba(33, 44, 57, 0.90)",
+    "COMMAND_SURFACE_HOVER": "rgba(39, 51, 66, 0.96)",
+    "RAIL_SURFACE": "rgba(11, 17, 25, 0.96)",
+    "RAIL_SURFACE_ALT": "rgba(18, 28, 40, 0.94)",
+    "RAIL_CARD": "rgba(255, 255, 255, 0.06)",
+    "RAIL_CARD_HOVER": "rgba(255, 255, 255, 0.12)",
+    "RAIL_STROKE": "rgba(255, 255, 255, 0.10)",
+    "DECK_DARK": "rgba(13, 20, 29, 0.98)",
+    "DECK_DARK_ALT": "rgba(21, 31, 43, 0.98)",
+    "DECK_DARK_EDGE": "rgba(220, 230, 242, 0.12)",
+    "DECK_DARK_EDGE_STRONG": "rgba(233, 240, 249, 0.22)",
+    "TEXT_PRIMARY": "#EDF3F9",
+    "TEXT_SECONDARY": "#B8C5D4",
+    "TEXT_DISABLED": "#7E8FA5",
+    "TEXT_HINT": "#95A5B8",
+    "TEXT_PLACEHOLDER": "#8FA0B4",
+    "TEXT_BRAND": "#F5F8FC",
+    "BORDER_LIGHT": "#2B3643",
+    "BORDER_NORMAL": "#394757",
+    "BORDER_DARK": "#6D8096",
+    "DIVIDER": "#273241",
+    "DIVIDER_DARK": "#405163",
+    "SUCCESS_BG": "#183A31",
+    "WARNING_BG": "#47341D",
+    "ERROR_BG": "#4B252B",
+    "INFO_BG": "#1A2A3D",
+    "SHADOW": "rgba(0, 0, 0, 0.42)",
+    "SHADOW_DARK": "rgba(0, 0, 0, 0.60)",
+    "CANVAS_RULER_BACKGROUND": "#1B2230",
+    "CANVAS_RULER_CORNER_BACKGROUND": "#232B38",
+    "CANVAS_RULER_LINE": "#394757",
+    "CANVAS_RULER_TEXT": "#D0D8E3",
+    "NODE_CATEGORY_DEFAULT": "#628DCD",
+    "NODE_CATEGORY_COMPOSITE": "#9C6BDF",
+}
